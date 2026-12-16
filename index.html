@@ -3,230 +3,423 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Srijan — Video Editor &amp; Motion Designer</title>
-  <meta name="description" content="High-retention short-form, documentary, and 3D motion graphics editing by Srijan (@viasrijan)." />
+  <title>SRIJAN — Video &amp; Motion Director</title>
+  <meta name="description" content="Retention-first video editing, 3D motion graphics, and sound design by Srijan (@viasrijan)." />
   <style>
     :root {
-      --bg: #06060a;
-      --surface: rgba(18, 18, 26, 0.78);
-      --border: rgba(255, 255, 255, 0.12);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --violet: #8b5cf6;
-      --amber: #f97316;
+      --bg: #050506;
+      --surface: #0b0b0e;
+      --line: rgba(244, 244, 240, 0.14);
+      --text: #f4f4f0;
+      --muted: #8a8a93;
+      --acid: #d9ff00;
+      --mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
-      line-height: 1.55;
+      font-family: var(--sans);
+      line-height: 1.45;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
-    .backdrop {
-      position: fixed; inset: 0; z-index: -1; pointer-events: none;
-      background:
-        radial-gradient(circle at 15% 10%, rgba(139, 92, 246, 0.18), transparent 45%),
-        radial-gradient(circle at 85% 80%, rgba(249, 115, 22, 0.14), transparent 45%),
-        var(--bg);
+    /* Subtle architectural grid */
+    .grid-bg {
+      position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.16;
+      background-image:
+        linear-gradient(rgba(244,244,240,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(244,244,240,0.06) 1px, transparent 1px);
+      background-size: 64px 64px;
     }
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 0 28px; }
 
-    /* Nav */
+    /* Top HUD Bar */
     nav {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 24px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding: 20px 0; border-bottom: 1px solid var(--line);
+      font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
     }
-    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 18px; letter-spacing: -0.02em; }
-    .brand img { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border); }
-    .nav-links { display: flex; gap: 24px; align-items: center; }
-    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; transition: color .2s; }
-    .nav-links a:hover { color: var(--text); }
-    .cta-btn {
-      padding: 10px 20px; border-radius: 999px; font-size: 14px; font-weight: 600;
-      background: linear-gradient(135deg, var(--violet), #6366f1);
-      color: #fff !important; text-decoration: none;
-      box-shadow: 0 8px 28px rgba(139, 92, 246, 0.35);
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); text-decoration: none; }
+    .dot-live { width: 8px; height: 8px; border-radius: 50%; background: var(--acid); box-shadow: 0 0 10px var(--acid); }
+    .nav-right { display: flex; align-items: center; gap: 28px; }
+    .nav-right a { color: var(--muted); text-decoration: none; transition: color .15s; }
+    .nav-right a:hover { color: var(--text); }
+    .btn-acid {
+      padding: 10px 18px; background: var(--acid); color: #050506 !important;
+      font-weight: 800; border-radius: 3px; text-decoration: none;
+      transition: transform .15s;
     }
+    .btn-acid:hover { transform: translateY(-1px); }
 
     /* Hero */
-    .hero { padding: 72px 0 48px; text-align: center; }
-    .eyebrow {
-      display: inline-block; padding: 6px 16px; border-radius: 999px;
-      background: rgba(139, 92, 246, 0.14); border: 1px solid rgba(139, 92, 246, 0.35);
-      color: #ddd6fe; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
-      margin-bottom: 20px;
-    }
-    h1 {
-      font-size: clamp(40px, 6vw, 72px); font-weight: 800; line-height: 1.02; letter-spacing: -0.04em;
-      background: linear-gradient(110deg, #fff 25%, #ddd6fe 55%, #fb923c 90%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    .hero { padding: 56px 0 36px; }
+    .hero-meta {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em; color: var(--muted);
       margin-bottom: 18px;
     }
-    .hero p { max-width: 640px; margin: 0 auto 36px; color: var(--muted); font-size: 18px; }
+    .hero-meta span.hi { color: var(--acid); }
+    h1 {
+      font-size: clamp(46px, 7.6vw, 110px);
+      font-weight: 900; line-height: 0.92; letter-spacing: -0.045em;
+      text-transform: uppercase; margin-bottom: 24px;
+    }
+    .hero-sub {
+      display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px;
+      margin-bottom: 32px;
+    }
+    .hero-sub p { max-width: 560px; color: var(--muted); font-size: 17px; }
 
-    /* Hero Showreel Player */
-    .reel-frame {
-      position: relative; border-radius: 22px; overflow: hidden;
-      border: 1px solid rgba(255,255,255,0.16);
-      background: #0b0b11;
-      box-shadow: 0 40px 100px rgba(0,0,0,0.8), 0 0 80px rgba(139, 92, 246, 0.18);
+    /* Custom Frictionless Reel Player */
+    .reel-shell {
+      position: relative; border: 1px solid var(--line); border-radius: 8px; overflow: hidden;
+      background: #000;
+      box-shadow: 0 30px 90px rgba(0,0,0,0.85);
     }
-    .reel-frame video { width: 100%; display: block; aspect-ratio: 16 / 9; background: #000; }
+    .reel-shell video { width: 100%; display: block; aspect-ratio: 16 / 9; object-fit: cover; cursor: pointer; }
+    .reel-hud {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      padding: 14px 18px;
+      background: linear-gradient(transparent, rgba(5,5,6,0.92));
+      display: flex; align-items: center; gap: 14px;
+      font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em;
+    }
+    .hud-btn {
+      background: rgba(244,244,240,0.1); border: 1px solid var(--line); color: var(--text);
+      padding: 6px 12px; border-radius: 3px; cursor: pointer; font-family: var(--mono); font-size: 11px;
+      text-transform: uppercase; letter-spacing: 0.1em;
+    }
+    .hud-btn.active { background: var(--acid); color: #050506; border-color: var(--acid); font-weight: 800; }
+    .scrub-track {
+      flex: 1; height: 4px; background: rgba(255,255,255,0.18); border-radius: 2px;
+      cursor: pointer; position: relative; overflow: hidden;
+    }
+    .scrub-fill { height: 100%; width: 0%; background: var(--acid); }
 
-    /* Sections */
-    section { padding: 72px 0; }
-    .sec-head { margin-bottom: 32px; }
-    .sec-head h2 { font-size: 32px; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 6px; }
-    .sec-head p { color: var(--muted); font-size: 16px; }
+    /* Section Header */
+    section { padding: 72px 0; border-top: 1px solid var(--line); }
+    .sec-top {
+      display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px;
+      margin-bottom: 32px;
+    }
+    .sec-top h2 { font-size: clamp(28px, 3.6vw, 46px); font-weight: 900; letter-spacing: -0.03em; text-transform: uppercase; }
+    .sec-top .idx { font-family: var(--mono); font-size: 12px; color: var(--acid); letter-spacing: 0.16em; }
 
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
-    .card {
-      border-radius: 20px; overflow: hidden;
-      background: var(--surface); border: 1px solid var(--border);
-      backdrop-filter: blur(16px);
-      display: flex; flex-direction: column;
+    /* Bento Work Grid (Autoplay on hover, click for modal) */
+    .bento {
+      display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px;
     }
-    .card video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #000; display: block; }
-    .card-body { padding: 20px; }
-    .tag {
-      display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
-      text-transform: uppercase; color: #c4b5fd; margin-bottom: 8px;
+    .work-card {
+      grid-column: span 4;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
+      overflow: hidden; cursor: pointer; position: relative;
+      transition: border-color .2s, transform .2s;
     }
-    .card-body h3 { font-size: 19px; font-weight: 700; margin-bottom: 6px; }
-    .card-body p { font-size: 14px; color: var(--muted); }
+    .work-card:hover { border-color: var(--acid); transform: translateY(-2px); }
+    .work-media { position: relative; aspect-ratio: 9 / 14; background: #000; overflow: hidden; }
+    .work-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .work-badge {
+      position: absolute; top: 12px; left: 12px;
+      padding: 4px 10px; background: var(--acid); color: #050506;
+      font-family: var(--mono); font-size: 11px; font-weight: 800; letter-spacing: 0.1em; border-radius: 2px;
+    }
+    .work-playhint {
+      position: absolute; right: 12px; bottom: 12px;
+      padding: 5px 10px; background: rgba(5,5,6,0.78); border: 1px solid var(--line);
+      font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; color: var(--text); border-radius: 2px;
+    }
+    .work-info { padding: 18px; border-top: 1px solid var(--line); }
+    .work-info h3 { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .work-info p { font-size: 14px; color: var(--muted); }
+    @media (max-width: 900px) { .work-card { grid-column: span 12; } }
 
-    /* Services */
-    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
-    .svc {
-      padding: 26px; border-radius: 18px;
-      background: var(--surface); border: 1px solid var(--border);
+    /* Interactive Raw vs Final Breakdown Slider */
+    .compare-box {
+      position: relative; width: 100%; aspect-ratio: 16 / 9;
+      border: 1px solid var(--line); border-radius: 8px; overflow: hidden;
+      background: #000; user-select: none; cursor: ew-resize;
     }
-    .svc h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
-    .svc .price { font-size: 26px; font-weight: 800; color: #fb923c; margin-bottom: 10px; }
-    .svc p { font-size: 14px; color: var(--muted); }
+    .compare-box img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none;
+    }
+    .compare-raw img { filter: grayscale(0.85) contrast(0.72) brightness(0.82); }
+    .compare-final { clip-path: inset(0 0 0 50%); }
+    .compare-divider {
+      position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: var(--acid);
+      box-shadow: 0 0 18px var(--acid); pointer-events: none;
+    }
+    .compare-knob {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      padding: 8px 12px; background: var(--acid); color: #050506; border-radius: 3px;
+      font-family: var(--mono); font-size: 11px; font-weight: 800; letter-spacing: 0.1em; pointer-events: none;
+    }
+    .cmp-tag {
+      position: absolute; top: 16px; padding: 6px 12px; font-family: var(--mono); font-size: 11px;
+      letter-spacing: 0.14em; font-weight: 800; border-radius: 2px; pointer-events: none;
+    }
+    .cmp-tag.l { left: 16px; background: rgba(5,5,6,0.85); color: var(--muted); border: 1px solid var(--line); }
+    .cmp-tag.r { right: 16px; background: var(--acid); color: #050506; }
 
-    /* Footer / Contact */
-    footer {
-      padding: 48px 0 64px; border-top: 1px solid rgba(255,255,255,0.08);
-      text-align: center;
+    /* Minimalist Index / Rates Table */
+    .rate-table { border-top: 1px solid var(--line); }
+    .rate-row {
+      display: grid; grid-template-columns: 1.4fr 2fr 0.8fr; gap: 16px; align-items: center;
+      padding: 20px 0; border-bottom: 1px solid var(--line);
     }
-    footer h2 { font-size: 32px; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 10px; }
-    footer p { color: var(--muted); margin-bottom: 24px; }
-    .contact-row { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
-    .pill-link {
-      padding: 12px 22px; border-radius: 999px;
-      background: rgba(255,255,255,0.06); border: 1px solid var(--border);
-      color: var(--text); text-decoration: none; font-size: 14px; font-weight: 600;
+    .rate-row .r-name { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+    .rate-row .r-desc { font-size: 14px; color: var(--muted); }
+    .rate-row .r-price { font-family: var(--mono); font-size: 18px; font-weight: 800; color: var(--acid); text-align: right; }
+    @media (max-width: 720px) { .rate-row { grid-template-columns: 1fr; } .rate-row .r-price { text-align: left; } }
+
+    /* Cinema Modal */
+    #modal {
+      position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center;
+      background: rgba(5,5,6,0.92); backdrop-filter: blur(12px); padding: 24px;
     }
-    .pill-link:hover { border-color: rgba(139, 92, 246, 0.6); }
+    #modal.open { display: flex; }
+    .modal-inner {
+      width: min(920px, 100%); background: var(--surface); border: 1px solid var(--line);
+      border-radius: 8px; overflow: hidden;
+    }
+    .modal-top {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 18px; border-bottom: 1px solid var(--line);
+      font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em;
+    }
+    .modal-inner video { width: 100%; max-height: 75vh; background: #000; display: block; }
+
+    /* Footer */
+    footer { padding: 64px 0 80px; border-top: 1px solid var(--line); }
+    .foot-flex { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 24px; }
+    .foot-title { font-size: clamp(32px, 4.5vw, 58px); font-weight: 900; letter-spacing: -0.04em; line-height: 0.95; }
+    .foot-links { display: flex; gap: 12px; flex-wrap: wrap; }
+    .foot-links a {
+      padding: 12px 20px; border: 1px solid var(--line); border-radius: 3px;
+      color: var(--text); text-decoration: none; font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em;
+    }
+    .foot-links a:hover { border-color: var(--acid); color: var(--acid); }
   </style>
 </head>
 <body>
-  <div class="backdrop"></div>
-  <div class="container">
+  <div class="grid-bg"></div>
+  <div class="wrap">
     <nav>
-      <div class="brand">
-        <img src="media/3d_timeline_icon.jpg" alt="Srijan" />
-        <span>Srijan · Video &amp; Motion</span>
-      </div>
-      <div class="nav-links">
-        <a href="#work">Selected Work</a>
-        <a href="#services">Rates</a>
-        <a href="#contact" class="cta-btn">Book an Edit</a>
+      <a href="#" class="brand"><span class="dot-live"></span><span>SRIJAN // STUDIO</span></a>
+      <div class="nav-right">
+        <a href="#work">WORK</a>
+        <a href="#process">PROCESS</a>
+        <a href="#rates">RATES</a>
+        <a href="#contact" class="btn-acid">BOOK EDIT</a>
       </div>
     </nav>
 
     <header class="hero">
-      <div class="eyebrow">2026 Showreel · Short-Form, Documentary &amp; 3D</div>
-      <h1>Edits That Hold Attention.</h1>
-      <p>
-        High-retention YouTube Shorts, Reels, documentary pacing, Blender 3D motion, and custom sound design.
-        24–48 hour turnaround.
-      </p>
-      <div class="reel-frame">
-        <video controls playsinline preload="metadata" poster="media/chrome_ribbon_bg.jpg">
+      <div class="hero-meta">
+        <span>00 // SHOWREEL 2026</span>
+        <span class="hi">AVAILABLE FOR Q1/Q2 PROJECTS · 24–48H TURNAROUND</span>
+      </div>
+      <h1>EDITS THAT<br>HOLD ATTENTION.</h1>
+      <div class="hero-sub">
+        <p>Retention-engineered YouTube Shorts, documentary storytelling, Blender 3D motion, and broadcast-grade sound design.</p>
+        <a href="#contact" class="btn-acid" style="font-family:var(--mono);font-size:12px;letter-spacing:0.14em;">START A PROJECT →</a>
+      </div>
+
+      <div class="reel-shell">
+        <video id="hero-video" autoplay muted loop playsinline preload="auto" poster="media/chrome_ribbon_bg.jpg">
           <source src="media/showreel-2026.mp4" type="video/mp4" />
         </video>
+        <div class="reel-hud">
+          <button id="btn-play" class="hud-btn">PAUSE</button>
+          <button id="btn-audio" class="hud-btn">AUDIO: OFF</button>
+          <div id="scrub" class="scrub-track"><div id="scrub-fill" class="scrub-fill"></div></div>
+          <span id="time-read">00:00 / 00:15</span>
+        </div>
       </div>
     </header>
 
     <section id="work">
-      <div class="sec-head">
-        <h2>Selected Samples</h2>
-        <p>Real vertical &amp; motion pieces — 3D explainers, AI/tech news, and story edits.</p>
+      <div class="sec-top">
+        <h2>SELECTED WORK</h2>
+        <span class="idx">01 // HOVER TO PREVIEW · CLICK FOR SOUND</span>
       </div>
-      <div class="grid-3">
-        <div class="card">
-          <video controls playsinline preload="metadata">
-            <source src="media/gum-short.mp4" type="video/mp4" />
-          </video>
-          <div class="card-body">
-            <div class="tag">3D Science Explainer</div>
+      <div class="bento">
+        <article class="work-card" data-src="media/gum-short.mp4" data-title="3D SCIENCE EXPLAINER // SWALLOW GUM">
+          <div class="work-media">
+            <video muted loop playsinline preload="metadata" src="media/gum-short.mp4"></video>
+            <span class="work-badge">3D + CAPTIONS</span>
+            <span class="work-playhint">OPEN WITH AUDIO ↗</span>
+          </div>
+          <div class="work-info">
             <h3>What If You Swallow Gum?</h3>
-            <p>3D character animation, kinetic word-synced captions, sound hits, and tight retention pacing.</p>
+            <p>Blender 3D character blocking, word-synced kinetic type, sub-second scale punches, and SFX.</p>
           </div>
-        </div>
-        <div class="card">
-          <video controls playsinline preload="metadata">
-            <source src="media/neuralish-short.mp4" type="video/mp4" />
-          </video>
-          <div class="card-body">
-            <div class="tag">AI / Tech Motion</div>
-            <h3>Benchmark &amp; News Brief</h3>
-            <p>Clean dark-UI data cards, animated progress bars, and crisp narrative pacing for tech creators.</p>
+        </article>
+
+        <article class="work-card" data-src="media/neuralish-short.mp4" data-title="UI &amp; TECH MOTION // NEURALISH BRIEF">
+          <div class="work-media">
+            <video muted loop playsinline preload="metadata" src="media/neuralish-short.mp4"></video>
+            <span class="work-badge">UI / TECH MOTION</span>
+            <span class="work-playhint">OPEN WITH AUDIO ↗</span>
           </div>
-        </div>
-        <div class="card">
-          <video controls playsinline preload="metadata">
-            <source src="media/promo-1080.mp4" type="video/mp4" />
-          </video>
-          <div class="card-body">
-            <div class="tag">Motion Typography</div>
-            <h3>Brand Hook &amp; Kinetic Type</h3>
-            <p>Specular typography, glassmorphic card stack, and synthesized SFX bed.</p>
+          <div class="work-info">
+            <h3>Benchmark &amp; AI News Brief</h3>
+            <p>Procedural dark-UI data cards, animated progress bars, and crisp narrative pacing.</p>
           </div>
-        </div>
+        </article>
+
+        <article class="work-card" data-src="media/promo-1080.mp4" data-title="KINETIC TYPOGRAPHY // BRAND HOOK">
+          <div class="work-media">
+            <video muted loop playsinline preload="metadata" src="media/promo-1080.mp4"></video>
+            <span class="work-badge">KINETIC TYPE</span>
+            <span class="work-playhint">OPEN WITH AUDIO ↗</span>
+          </div>
+          <div class="work-info">
+            <h3>Kinetic Hook &amp; Specular Type</h3>
+            <p>Spring-physics card stack, specular light sweeps, and synthesized sub-bass bed.</p>
+          </div>
+        </article>
       </div>
     </section>
 
-    <section id="services">
-      <div class="sec-head">
-        <h2>Packages &amp; Turnaround</h2>
-        <p>First preview delivered watermarked within 24–48h. 1 revision included.</p>
+    <section id="process">
+      <div class="sec-top">
+        <h2>RAW → MASTER BREAKDOWN</h2>
+        <span class="idx">02 // DRAG SLIDER TO COMPARE</span>
       </div>
-      <div class="services-grid">
-        <div class="svc">
-          <div class="price">$30</div>
-          <h3>Single Short / Reel</h3>
-          <p>Up to 60s. Hook-first cut, kinetic captions, B-roll, SFX, and -14 LUFS mix.</p>
+      <div id="compare" class="compare-box">
+        <div class="compare-raw"><img src="media/breakdown-frame.jpg" alt="Raw timeline" /></div>
+        <div id="compare-final" class="compare-final"><img src="media/breakdown-frame.jpg" alt="Graded + motion master" /></div>
+        <div id="compare-div" class="compare-divider"></div>
+        <div id="compare-knob" class="compare-knob">◄ DRAG ►</div>
+        <span class="cmp-tag l">RAW TIMELINE</span>
+        <span class="cmp-tag r">GRADED + MOTION + SFX</span>
+      </div>
+    </section>
+
+    <section id="rates">
+      <div class="sec-top">
+        <h2>PACKAGES &amp; TURNAROUND</h2>
+        <span class="idx">03 // WATERMARKED PREVIEW FIRST</span>
+      </div>
+      <div class="rate-table">
+        <div class="rate-row">
+          <div class="r-name">Single Short / Reel</div>
+          <div class="r-desc">Up to 60s · Hook-first cut, kinetic captions, B-roll, SFX, -14 LUFS mix.</div>
+          <div class="r-price">$30</div>
         </div>
-        <div class="svc">
-          <div class="price">$100</div>
-          <h3>4 Shorts Pack</h3>
-          <p>Consistent channel style, motion graphics, and 48h batch delivery.</p>
+        <div class="rate-row">
+          <div class="r-name">4 Shorts Batch</div>
+          <div class="r-desc">Consistent channel system, custom motion graphics, 48h batch delivery.</div>
+          <div class="r-price">$100</div>
         </div>
-        <div class="svc">
-          <div class="price">$150–300</div>
-          <h3>Long-Form / Documentary</h3>
-          <p>8–15 min retention edit with 3D/UI callouts, music ducking, and color grade.</p>
+        <div class="rate-row">
+          <div class="r-name">Long-Form / Documentary</div>
+          <div class="r-desc">8–15 min retention edit · 3D/UI callouts, music ducking, color grade.</div>
+          <div class="r-price">$150–300</div>
         </div>
-        <div class="svc">
-          <div class="price">$200</div>
-          <h3>Motion / 3D Explainer</h3>
-          <p>Custom Blender 3D + CSS/AE-grade motion graphics for product launches or intros.</p>
+        <div class="rate-row">
+          <div class="r-name">3D / Motion Explainer</div>
+          <div class="r-desc">Custom Blender 3D + coded motion graphics for launches &amp; channel intros.</div>
+          <div class="r-price">$200</div>
         </div>
       </div>
     </section>
 
     <footer id="contact">
-      <h2>Ready to level up your next upload?</h2>
-      <p>Send a raw clip or brief — I'll reply same day.</p>
-      <div class="contact-row">
-        <a class="pill-link" href="https://x.com/viasrijan" target="_blank" rel="noopener">X / Twitter: @viasrijan</a>
-        <a class="pill-link" href="https://github.com/viasrijan" target="_blank" rel="noopener">GitHub: viasrijan</a>
+      <div class="foot-flex">
+        <div>
+          <div class="hero-meta" style="margin-bottom:10px;"><span class="hi">04 // DIRECT BOOKING</span></div>
+          <div class="foot-title">SEND A CLIP.<br>GET A CUT IN 48H.</div>
+        </div>
+        <div class="foot-links">
+          <a href="https://x.com/viasrijan" target="_blank" rel="noopener">X / @VIASRIJAN ↗</a>
+          <a href="https://github.com/viasrijan" target="_blank" rel="noopener">GITHUB / VIASRIJAN ↗</a>
+        </div>
       </div>
     </footer>
   </div>
+
+  <!-- Cinema Modal -->
+  <div id="modal">
+    <div class="modal-inner">
+      <div class="modal-top">
+        <span id="modal-title">PREVIEW</span>
+        <button id="modal-close" class="hud-btn">CLOSE [ESC]</button>
+      </div>
+      <video id="modal-video" controls playsinline></video>
+    </div>
+  </div>
+
+  <script>
+    // Hero custom player controls
+    const hv = document.getElementById("hero-video");
+    const btnPlay = document.getElementById("btn-play");
+    const btnAudio = document.getElementById("btn-audio");
+    const scrub = document.getElementById("scrub");
+    const scrubFill = document.getElementById("scrub-fill");
+    const timeRead = document.getElementById("time-read");
+    const fmt = s => `00:${String(Math.floor(s || 0)).padStart(2, "0")}`;
+
+    btnPlay.onclick = () => {
+      if (hv.paused) { hv.play(); btnPlay.textContent = "PAUSE"; }
+      else { hv.pause(); btnPlay.textContent = "PLAY"; }
+    };
+    hv.onclick = btnPlay.onclick;
+    btnAudio.onclick = () => {
+      hv.muted = !hv.muted;
+      btnAudio.textContent = hv.muted ? "AUDIO: OFF" : "AUDIO: ON";
+      btnAudio.classList.toggle("active", !hv.muted);
+    };
+    hv.ontimeupdate = () => {
+      const pct = hv.duration ? (hv.currentTime / hv.duration) * 100 : 0;
+      scrubFill.style.width = `${pct}%`;
+      timeRead.textContent = `${fmt(hv.currentTime)} / ${fmt(hv.duration || 15)}`;
+    };
+    scrub.onclick = e => {
+      const r = scrub.getBoundingClientRect();
+      if (hv.duration) hv.currentTime = ((e.clientX - r.left) / r.width) * hv.duration;
+    };
+
+    // Hover autoplay + Cinema Modal on work cards
+    const modal = document.getElementById("modal");
+    const mv = document.getElementById("modal-video");
+    const mt = document.getElementById("modal-title");
+    document.querySelectorAll(".work-card").forEach(card => {
+      const v = card.querySelector("video");
+      card.addEventListener("mouseenter", () => v.play().catch(() => {}));
+      card.addEventListener("mouseleave", () => { v.pause(); });
+      card.addEventListener("click", () => {
+        mv.src = card.dataset.src;
+        mt.textContent = card.dataset.title;
+        modal.classList.add("open");
+        mv.play().catch(() => {});
+      });
+    });
+    const closeModal = () => { modal.classList.remove("open"); mv.pause(); mv.src = ""; };
+    document.getElementById("modal-close").onclick = closeModal;
+    modal.onclick = e => { if (e.target === modal) closeModal(); };
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+    // Draggable Raw vs Final breakdown slider
+    const cmp = document.getElementById("compare");
+    const cmpFinal = document.getElementById("compare-final");
+    const cmpDiv = document.getElementById("compare-div");
+    const cmpKnob = document.getElementById("compare-knob");
+    let dragging = false;
+    const setSplit = clientX => {
+      const r = cmp.getBoundingClientRect();
+      const pct = Math.max(5, Math.min(95, ((clientX - r.left) / r.width) * 100));
+      cmpFinal.style.clipPath = `inset(0 0 0 ${pct}%)`;
+      cmpDiv.style.left = `${pct}%`;
+      cmpKnob.style.left = `${pct}%`;
+    };
+    cmp.addEventListener("mousedown", e => { dragging = true; setSplit(e.clientX); });
+    window.addEventListener("mousemove", e => { if (dragging) setSplit(e.clientX); });
+    window.addEventListener("mouseup", () => { dragging = false; });
+    cmp.addEventListener("touchmove", e => { if (e.touches[0]) setSplit(e.touches[0].clientX); }, { passive: true });
+  </script>
 </body>
 </html>
