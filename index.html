@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Srijan — Video Editor &amp; Motion Designer</title>
+  <meta name="description" content="High-retention short-form, documentary, and 3D motion graphics editing by Srijan (@viasrijan)." />
+  <style>
+    :root {
+      --bg: #06060a;
+      --surface: rgba(18, 18, 26, 0.78);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --violet: #8b5cf6;
+      --amber: #f97316;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    .backdrop {
+      position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(139, 92, 246, 0.18), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(249, 115, 22, 0.14), transparent 45%),
+        var(--bg);
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 24px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 18px; letter-spacing: -0.02em; }
+    .brand img { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border); }
+    .nav-links { display: flex; gap: 24px; align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; transition: color .2s; }
+    .nav-links a:hover { color: var(--text); }
+    .cta-btn {
+      padding: 10px 20px; border-radius: 999px; font-size: 14px; font-weight: 600;
+      background: linear-gradient(135deg, var(--violet), #6366f1);
+      color: #fff !important; text-decoration: none;
+      box-shadow: 0 8px 28px rgba(139, 92, 246, 0.35);
+    }
+
+    /* Hero */
+    .hero { padding: 72px 0 48px; text-align: center; }
+    .eyebrow {
+      display: inline-block; padding: 6px 16px; border-radius: 999px;
+      background: rgba(139, 92, 246, 0.14); border: 1px solid rgba(139, 92, 246, 0.35);
+      color: #ddd6fe; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(40px, 6vw, 72px); font-weight: 800; line-height: 1.02; letter-spacing: -0.04em;
+      background: linear-gradient(110deg, #fff 25%, #ddd6fe 55%, #fb923c 90%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: 18px;
+    }
+    .hero p { max-width: 640px; margin: 0 auto 36px; color: var(--muted); font-size: 18px; }
+
+    /* Hero Showreel Player */
+    .reel-frame {
+      position: relative; border-radius: 22px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: #0b0b11;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.8), 0 0 80px rgba(139, 92, 246, 0.18);
+    }
+    .reel-frame video { width: 100%; display: block; aspect-ratio: 16 / 9; background: #000; }
+
+    /* Sections */
+    section { padding: 72px 0; }
+    .sec-head { margin-bottom: 32px; }
+    .sec-head h2 { font-size: 32px; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); font-size: 16px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .card {
+      border-radius: 20px; overflow: hidden;
+      background: var(--surface); border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      display: flex; flex-direction: column;
+    }
+    .card video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #000; display: block; }
+    .card-body { padding: 20px; }
+    .tag {
+      display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: #c4b5fd; margin-bottom: 8px;
+    }
+    .card-body h3 { font-size: 19px; font-weight: 700; margin-bottom: 6px; }
+    .card-body p { font-size: 14px; color: var(--muted); }
+
+    /* Services */
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .svc {
+      padding: 26px; border-radius: 18px;
+      background: var(--surface); border: 1px solid var(--border);
+    }
+    .svc h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+    .svc .price { font-size: 26px; font-weight: 800; color: #fb923c; margin-bottom: 10px; }
+    .svc p { font-size: 14px; color: var(--muted); }
+
+    /* Footer / Contact */
+    footer {
+      padding: 48px 0 64px; border-top: 1px solid rgba(255,255,255,0.08);
+      text-align: center;
+    }
+    footer h2 { font-size: 32px; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 10px; }
+    footer p { color: var(--muted); margin-bottom: 24px; }
+    .contact-row { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .pill-link {
+      padding: 12px 22px; border-radius: 999px;
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+      color: var(--text); text-decoration: none; font-size: 14px; font-weight: 600;
+    }
+    .pill-link:hover { border-color: rgba(139, 92, 246, 0.6); }
+  </style>
+</head>
+<body>
+  <div class="backdrop"></div>
+  <div class="container">
+    <nav>
+      <div class="brand">
+        <img src="media/3d_timeline_icon.jpg" alt="Srijan" />
+        <span>Srijan · Video &amp; Motion</span>
+      </div>
+      <div class="nav-links">
+        <a href="#work">Selected Work</a>
+        <a href="#services">Rates</a>
+        <a href="#contact" class="cta-btn">Book an Edit</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="eyebrow">2026 Showreel · Short-Form, Documentary &amp; 3D</div>
+      <h1>Edits That Hold Attention.</h1>
+      <p>
+        High-retention YouTube Shorts, Reels, documentary pacing, Blender 3D motion, and custom sound design.
+        24–48 hour turnaround.
+      </p>
+      <div class="reel-frame">
+        <video controls playsinline preload="metadata" poster="media/chrome_ribbon_bg.jpg">
+          <source src="media/showreel-2026.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </header>
+
+    <section id="work">
+      <div class="sec-head">
+        <h2>Selected Samples</h2>
+        <p>Real vertical &amp; motion pieces — 3D explainers, AI/tech news, and story edits.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <video controls playsinline preload="metadata">
+            <source src="media/gum-short.mp4" type="video/mp4" />
+          </video>
+          <div class="card-body">
+            <div class="tag">3D Science Explainer</div>
+            <h3>What If You Swallow Gum?</h3>
+            <p>3D character animation, kinetic word-synced captions, sound hits, and tight retention pacing.</p>
+          </div>
+        </div>
+        <div class="card">
+          <video controls playsinline preload="metadata">
+            <source src="media/neuralish-short.mp4" type="video/mp4" />
+          </video>
+          <div class="card-body">
+            <div class="tag">AI / Tech Motion</div>
+            <h3>Benchmark &amp; News Brief</h3>
+            <p>Clean dark-UI data cards, animated progress bars, and crisp narrative pacing for tech creators.</p>
+          </div>
+        </div>
+        <div class="card">
+          <video controls playsinline preload="metadata">
+            <source src="media/promo-1080.mp4" type="video/mp4" />
+          </video>
+          <div class="card-body">
+            <div class="tag">Motion Typography</div>
+            <h3>Brand Hook &amp; Kinetic Type</h3>
+            <p>Specular typography, glassmorphic card stack, and synthesized SFX bed.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="sec-head">
+        <h2>Packages &amp; Turnaround</h2>
+        <p>First preview delivered watermarked within 24–48h. 1 revision included.</p>
+      </div>
+      <div class="services-grid">
+        <div class="svc">
+          <div class="price">$30</div>
+          <h3>Single Short / Reel</h3>
+          <p>Up to 60s. Hook-first cut, kinetic captions, B-roll, SFX, and -14 LUFS mix.</p>
+        </div>
+        <div class="svc">
+          <div class="price">$100</div>
+          <h3>4 Shorts Pack</h3>
+          <p>Consistent channel style, motion graphics, and 48h batch delivery.</p>
+        </div>
+        <div class="svc">
+          <div class="price">$150–300</div>
+          <h3>Long-Form / Documentary</h3>
+          <p>8–15 min retention edit with 3D/UI callouts, music ducking, and color grade.</p>
+        </div>
+        <div class="svc">
+          <div class="price">$200</div>
+          <h3>Motion / 3D Explainer</h3>
+          <p>Custom Blender 3D + CSS/AE-grade motion graphics for product launches or intros.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer id="contact">
+      <h2>Ready to level up your next upload?</h2>
+      <p>Send a raw clip or brief — I'll reply same day.</p>
+      <div class="contact-row">
+        <a class="pill-link" href="https://x.com/viasrijan" target="_blank" rel="noopener">X / Twitter: @viasrijan</a>
+        <a class="pill-link" href="https://github.com/viasrijan" target="_blank" rel="noopener">GitHub: viasrijan</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
