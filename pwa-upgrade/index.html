@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your website, but it installs like an app · PWA upgrade · $120 flat</title>
+<meta name="description" content="I turn existing websites into installable, offline-ready web apps for a flat $120. Live preview on your own URL before you pay. Built by Srijan.">
+<meta name="theme-color" content="#F7F5EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D0D0B" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Your website, but it installs like an app.">
+<meta property="og:description" content="Installable, offline-ready web apps from your existing site. Flat $120, live preview before you pay.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141310'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23F7F5EF' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+  :root{
+    color-scheme: light dark;
+    --paper:#F7F5EF; --card:#FFFFFF; --ink:#141310; --muted:#5E5A50;
+    --line:#E1DCCF; --accent:#C8410F; --accent-text:#A8350B; --accent-ink:#FFFFFF;
+    --ok:#2C6E49;
+    --serif: ui-serif, "New York", "Iowan Old Style", Charter, "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#0D0D0B; --card:#161613; --ink:#F3F0E8; --muted:#A6A195;
+      --line:#2B2A25; --accent:#FF6B3D; --accent-text:#FF8A63; --accent-ink:#1A0A04;
+      --ok:#7FD6A0;
+    }
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font:16px/1.6 var(--sans);
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  ::selection{background:var(--accent);color:var(--accent-ink)}
+  a{color:inherit}
+  .wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
+  :focus-visible{outline:2px solid var(--accent-text);outline-offset:3px;border-radius:6px}
+  .skip{position:absolute;left:1rem;top:-4rem;z-index:10;background:var(--ink);color:var(--paper);padding:.55rem .8rem;border-radius:8px;text-decoration:none}
+  .skip:focus{top:1rem}
+
+  /* header */
+  .top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.15rem 0;border-bottom:1px solid var(--line);font-size:.875rem}
+  .brand{display:inline-flex;align-items:center;gap:.55rem;font-weight:650;letter-spacing:-.01em;text-decoration:none}
+  .brand i{width:.55rem;height:.55rem;border-radius:50%;background:var(--accent);display:inline-block}
+  .top-link{color:var(--muted);text-decoration:none;font-weight:550}
+  .top-link:hover{color:var(--ink)}
+
+  /* hero */
+  .hero{display:grid;gap:clamp(2rem,5vw,3.5rem);grid-template-columns:1fr;align-items:center;padding:clamp(2.4rem,7vw,5rem) 0 clamp(2.2rem,5vw,4rem)}
+  @media (min-width:880px){.hero{grid-template-columns:1.12fr .88fr}}
+  .eyebrow{display:flex;align-items:center;gap:.6rem;margin:0;font-size:.7rem;font-weight:650;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .eyebrow::before{content:"";width:.45rem;height:.45rem;border-radius:50%;background:var(--accent);flex:none}
+  h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.55rem,6.6vw,4.6rem);line-height:.98;letter-spacing:-.035em;margin:1.1rem 0 0;text-wrap:balance}
+  h1 em{font-style:italic;color:var(--accent-text)}
+  .sub{font-size:clamp(1.02rem,2vw,1.2rem);line-height:1.55;color:var(--muted);max-width:33em;margin:1.4rem 0 0}
+  .sub strong{color:var(--ink);font-weight:600}
+  .actions{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem 1.4rem;margin-top:1.9rem}
+  .btn{
+    display:inline-flex;align-items:center;gap:.55rem;text-decoration:none;font-weight:650;font-size:.95rem;
+    background:var(--ink);color:var(--paper);padding:.85rem 1.2rem;border-radius:999px;
+    transition:transform .18s ease, opacity .18s ease;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn:active{transform:none}
+  .btn svg{width:.95em;height:.95em;flex:none}
+  .link{font-size:.95rem;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
+  .link:hover{color:var(--accent-text)}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:.35rem 1rem;margin:1.6rem 0 0;padding:0;list-style:none;font-size:.8rem;color:var(--muted)}
+  .hero-meta li{display:flex;align-items:center;gap:.45rem}
+  .hero-meta li+li::before{content:"";width:3px;height:3px;border-radius:50%;background:var(--line);margin-right:.55rem}
+
+  /* hero card */
+  .upgrade{margin:0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(1.1rem,3vw,1.5rem);box-shadow:0 1px 0 rgba(0,0,0,.03),0 24px 50px -38px rgba(0,0,0,.55)}
+  .pill{display:flex;align-items:center;gap:.6rem;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:.55rem .8rem;font:500 .78rem/1 var(--mono);color:var(--muted);overflow:hidden}
+  .pill .dots{display:flex;gap:.22rem;flex:none}
+  .pill .dots i{width:.38rem;height:.38rem;border-radius:50%;background:var(--line);display:block}
+  .pill .url{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .between{display:flex;align-items:center;gap:.7rem;margin:1.05rem 0;font-size:.66rem;font-weight:650;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+  .between::before,.between::after{content:"";height:1px;background:var(--line);flex:1}
+  .tile{display:flex;align-items:center;gap:.9rem}
+  .tile .icon{width:3.1rem;height:3.1rem;border-radius:15px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;flex:none;box-shadow:inset 0 -2px 0 rgba(0,0,0,.14)}
+  .tile .icon svg{width:1.35rem;height:1.35rem}
+  .tile .name{font-weight:650;font-size:.95rem;line-height:1.3;margin:0}
+  .tile .meta{font-size:.78rem;color:var(--muted);margin:.1rem 0 0}
+  .tile .check{margin-left:auto;font-size:.7rem;font-weight:650;color:var(--ok);border:1px solid var(--line);border-radius:999px;padding:.25rem .55rem;white-space:nowrap}
+  .upgrade figcaption{margin-top:1.1rem;padding-top:.9rem;border-top:1px solid var(--line);font-size:.75rem;color:var(--muted)}
+
+  /* sections */
+  section{border-top:1px solid var(--line);padding:clamp(2.4rem,6vw,4.2rem) 0}
+  .sec-head{display:flex;align-items:baseline;gap:1rem;margin-bottom:clamp(1.4rem,3vw,2.2rem)}
+  .sec-num{font:600 .72rem/1 var(--mono);letter-spacing:.08em;color:var(--accent-text);flex:none}
+  h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.65rem,4vw,2.5rem);line-height:1.05;letter-spacing:-.025em;margin:0;text-wrap:balance}
+  h3{margin:0;font-size:1rem;font-weight:650;letter-spacing:-.005em;line-height:1.35}
+  p{margin:0}
+
+  /* features */
+  .features{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;column-gap:2.5rem;counter-reset:f}
+  @media (min-width:760px){.features{grid-template-columns:1fr 1fr}}
+  .features li{display:grid;grid-template-columns:2rem 1fr;gap:.35rem .9rem;padding:1.1rem 0;border-top:1px solid var(--line);counter-increment:f;align-items:baseline}
+  .features li::before{content:"0" counter(f);font:600 .72rem/1.6 var(--mono);color:var(--muted)}
+  .features p{grid-column:2;margin-top:.2rem;font-size:.9rem;color:var(--muted)}
+
+  /* proof */
+  .proof{display:grid;gap:1.8rem;grid-template-columns:1fr}
+  @media (min-width:820px){.proof{grid-template-columns:1.05fr .95fr;gap:2.5rem;align-items:start}}
+  .proof p{color:var(--muted);max-width:36em}
+  .proof p+p{margin-top:.9rem}
+  .proof strong{color:var(--ink);font-weight:600}
+  .proof-link{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.2rem;max-width:100%;font:600 .82rem/1.4 var(--mono);text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:.15rem;word-break:break-all}
+  .proof-link:hover{color:var(--accent-text);border-color:var(--accent-text)}
+  .proof-link svg{width:.9em;height:.9em;flex:none}
+  .log{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.2rem 1.3rem}
+  .log-title{display:flex;align-items:center;gap:.55rem;margin:0 0 .9rem;padding-bottom:.85rem;border-bottom:1px solid var(--line);font:600 .72rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .log-title i{width:.45rem;height:.45rem;border-radius:50%;background:var(--ok);display:inline-block}
+  .log ul{list-style:none;margin:0;padding:0;display:grid;gap:.55rem;font:500 .8rem/1.55 var(--mono)}
+  .log li{display:grid;grid-template-columns:4.7rem 1fr;gap:.8rem}
+  .log .k{color:var(--ink);font-weight:650}
+  .log .v{color:var(--muted)}
+  .log .ok .k{color:var(--ok)}
+
+  /* who it's for */
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:1.3rem 0 0;padding:0}
+  .chips li{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.42rem .85rem;font-size:.85rem}
+
+  /* steps */
+  .steps{list-style:none;margin:0;padding:0}
+  .steps li{display:grid;grid-template-columns:auto 1fr;gap:1.2rem;padding:1.35rem 0;border-top:1px solid var(--line)}
+  .steps .n{font-family:var(--serif);font-style:italic;font-size:1.55rem;line-height:1;color:var(--accent-text);min-width:1.4rem}
+  .steps h3{margin-bottom:.25rem}
+  .steps p{color:var(--muted);font-size:.92rem;max-width:44em}
+  .steps b{color:var(--ink);font-weight:650}
+
+  /* final cta */
+  .final-wrap{padding:clamp(2rem,5vw,3.5rem) 0 clamp(2rem,5vw,3rem)}
+  .final{background:var(--ink);color:var(--paper);border-radius:24px;padding:clamp(1.8rem,5vw,3.4rem);display:grid;gap:1.4rem}
+  @media (min-width:760px){.final{grid-template-columns:1.4fr .6fr;align-items:end;gap:2.5rem}}
+  .final h2{color:inherit;font-size:clamp(1.8rem,4.6vw,3rem)}
+  .final p{margin-top:.9rem;opacity:.75;max-width:34em;font-size:.98rem}
+  .final .btn{background:var(--paper);color:var(--ink);justify-self:start}
+  @media (min-width:760px){.final .btn{justify-self:end}}
+
+  footer{border-top:1px solid var(--line);padding:1.8rem 0 3rem;display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:baseline;justify-content:space-between;font-size:.84rem;color:var(--muted)}
+  footer p{margin:0}
+  footer a{color:var(--ink);text-decoration-thickness:1px;text-underline-offset:.25em}
+  footer a:hover{color:var(--accent-text)}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none !important;animation:none !important}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="wrap">
+  <div class="top">
+    <a class="brand" href="#main"><i aria-hidden="true"></i>Srijan</a>
+    <a class="top-link" href="https://x.com/viasrijan">PWA upgrade · $120 · get it →</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <section class="hero" aria-labelledby="hero-title" style="border-top:0">
+      <div>
+        <p class="eyebrow">PWA upgrade · flat $120 · preview before you pay</p>
+        <h1 id="hero-title">Your website, but it <em>installs like an app.</em></h1>
+        <p class="sub">I turn existing websites into installable, offline-ready web apps — flat $120, live preview before you pay.</p>
+        <div class="actions">
+          <a class="btn" href="https://x.com/viasrijan">Start with your URL
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 13 13 3M6 3h7v7"/></svg>
+          </a>
+          <a class="link" href="#proof">See the live proof</a>
+        </div>
+        <ul class="hero-meta">
+          <li>Android + iPhone</li>
+          <li>No app store</li>
+          <li>Staging preview in 24h</li>
+        </ul>
+      </div>
+
+      <figure class="upgrade">
+        <div class="pill">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="url">yoursite.com</span>
+        </div>
+        <div class="between" aria-hidden="true">installs as</div>
+        <div class="tile">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+          </span>
+          <span>
+            <span class="name">Your site</span>
+            <span class="meta" style="display:block">Home screen · full screen · offline</span>
+          </span>
+          <span class="check">installed</span>
+        </div>
+        <figcaption>Same site, same URL. It just behaves like an app once it's on the home screen.</figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="what-title">
+      <div class="sec-head">
+        <span class="sec-num" aria-hidden="true">01</span>
+        <h2 id="what-title">What actually changes</h2>
+      </div>
+      <ul class="features">
+        <li>
+          <h3>Install to the home screen</h3>
+          <p>Android and iPhone, straight from the browser. No developer account, no review queue.</p>
+        </li>
+        <li>
+          <h3>Offline fallback</h3>
+          <p>Pages a visitor has already opened keep working when the signal drops, instead of the dinosaur.</p>
+        </li>
+        <li>
+          <h3>App icon and splash</h3>
+          <p>Your mark on the home screen and a proper launch screen, not a white flash.</p>
+        </li>
+        <li>
+          <h3>Full-screen launch</h3>
+          <p>Opens standalone, without the browser bar eating the top of the screen.</p>
+        </li>
+        <li>
+          <h3>No app store at all</h3>
+          <p>Skip Apple's yearly fee, Google's review and the whole submission circus.</p>
+        </li>
+        <li>
+          <h3>Mobile layout polish</h3>
+          <p>The spacing, tap-target and viewport fixes that make it feel intentional on a phone.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="proof" aria-labelledby="proof-title">
+      <div class="sec-head">
+        <span class="sec-num" aria-hidden="true">02</span>
+        <h2 id="proof-title">Not a mockup. A real site.</h2>
+      </div>
+      <div class="proof">
+        <div>
+          <p>This is <strong>MediGuideKenya's actual site, upgraded</strong>: their real pages, a web app manifest, a service worker caching what you visit, and an install button in the browser.</p>
+          <p>Open it on your phone, install it, then turn on airplane mode and reopen it from the home screen.</p>
+          <a class="proof-link" href="https://viasrijan.github.io/mediguidekenya-preview/">viasrijan.github.io/mediguidekenya-preview/
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 13 13 3M6 3h7v7"/></svg>
+          </a>
+        </div>
+        <div class="log" role="group" aria-label="Offline test log">
+          <p class="log-title"><i aria-hidden="true"></i>offline test · verified</p>
+          <ul>
+            <li><span class="k">open</span><span class="v">preview on a phone</span></li>
+            <li><span class="k">install</span><span class="v">from the browser button</span></li>
+            <li><span class="k">network</span><span class="v">airplane mode: on</span></li>
+            <li class="ok"><span class="k">✓</span><span class="v">relaunched from the home screen</span></li>
+            <li class="ok"><span class="k">✓</span><span class="v">visited pages still opened</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="who-title">
+      <div class="sec-head">
+        <span class="sec-num" aria-hidden="true">03</span>
+        <h2 id="who-title">If you have a website, you're ready</h2>
+      </div>
+      <p style="color:var(--muted);max-width:38em">No rebuild, no new platform, no CMS migration. I work with what you already have.</p>
+      <ul class="chips">
+        <li>Local businesses</li>
+        <li>Clinics</li>
+        <li>Pharmacies</li>
+        <li>Restaurants</li>
+        <li>Shops</li>
+        <li>Creators</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="how-title">
+      <div class="sec-head">
+        <span class="sec-num" aria-hidden="true">04</span>
+        <h2 id="how-title">Pay after you've used it</h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <span class="n" aria-hidden="true">1</span>
+          <div>
+            <h3>Send your site URL</h3>
+            <p>Any stack. WordPress, Squarespace, Shopify, static, custom.</p>
+          </div>
+        </li>
+        <li>
+          <span class="n" aria-hidden="true">2</span>
+          <div>
+            <h3>Staging preview within 24 hours</h3>
+            <p>I publish it at your own URL, so you're testing the real thing.</p>
+          </div>
+        </li>
+        <li>
+          <span class="n" aria-hidden="true">3</span>
+          <div>
+            <h3>Test it on your phone</h3>
+            <p>Install it, hit airplane mode, reopen it. <b>Pay $120 only if you like it.</b></p>
+          </div>
+        </li>
+        <li>
+          <span class="n" aria-hidden="true">4</span>
+          <div>
+            <h3>Go live on your domain</h3>
+            <p>I move it to your domain and hand over the files. No lock-in.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <div class="final-wrap">
+      <section class="final" aria-labelledby="cta-title" style="border-top:0;padding:clamp(1.8rem,5vw,3.4rem)">
+        <div>
+          <h2 id="cta-title">Send a URL. Get an app back.</h2>
+          <p>Message me on X with your site. You'll have a staging preview within 24 hours, and you decide after you've tried it.</p>
+        </div>
+        <a class="btn" href="https://x.com/viasrijan">Message @viasrijan
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 13 13 3M6 3h7v7"/></svg>
+        </a>
+      </section>
+    </div>
+
+  </div>
+</main>
+
+<footer class="wrap">
+  <p>Built by Srijan · <a href="https://viasrijan.github.io">viasrijan.github.io</a></p>
+  <p>No cookies, no analytics, no tracking.</p>
+</footer>
+
+</body>
+</html>
