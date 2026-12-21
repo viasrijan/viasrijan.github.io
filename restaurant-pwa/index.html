@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Juniper &amp; Rye — Neighborhood kitchen &amp; coffee</title>
+  <meta name="description" content="Juniper &amp; Rye is a neighborhood cafe in Portland serving single-origin coffee, seasonal plates and pastries baked before sunrise. Dine in or call for pickup.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Juniper &amp; Rye">
+  <meta property="og:title" content="Juniper &amp; Rye — Neighborhood kitchen &amp; coffee">
+  <meta property="og:description" content="Single-origin coffee, seasonal plates and pastries baked before sunrise in Portland. Dine in or call for pickup.">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F7F2E9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151210" media="(prefers-color-scheme: dark)">
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Juniper">
+
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    /* Set the theme before first paint to avoid a flash. */
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      try {
+        var saved = localStorage.getItem('jr-theme');
+        var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        root.dataset.theme = theme;
+      } catch (e) { /* private mode: keep the default */ }
+    })();
+  </script>
+  <script src="app.js" defer></script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "Juniper & Rye",
+      "description": "Neighborhood kitchen and coffee in Portland, Oregon.",
+      "servesCuisine": ["Coffee", "Breakfast", "Sandwiches", "Bakery"],
+      "priceRange": "$$",
+      "telephone": "+1-555-010-2030",
+      "email": "hello@juniperandrye.example",
+      "currenciesAccepted": "USD",
+      "paymentAccepted": "Cash, Credit Card",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "128 Alder Street",
+        "addressLocality": "Portland",
+        "addressRegion": "OR",
+        "postalCode": "97204",
+        "addressCountry": "US"
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "07:30",
+          "closes": "16:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Saturday",
+          "opens": "08:00",
+          "closes": "17:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Sunday",
+          "opens": "08:00",
+          "closes": "15:00"
+        }
+      ]
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Juniper and Rye, back to top">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <circle cx="20" cy="20" r="18.4" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M20 31V15" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M20 23.5c-5.1 0-8.2-3-8.2-7.3 4.9 0 8.2 2.7 8.2 7.3Z" fill="currentColor"/>
+          <path d="M20 18.2c0-3.6 2.5-6.2 6.1-6.2 0 3.7-2.5 6.2-6.1 6.2Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          <circle cx="20" cy="11.2" r="1.35" fill="currentColor"/>
+        </svg>
+        <span class="brand-name">Juniper <span class="brand-amp">&amp;</span> Rye</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="#menu">Menu</a>
+        <a href="#hours">Hours</a>
+        <a href="#visit">Visit</a>
+        <a class="btn btn-primary btn-small nav-order" href="tel:+15550102030">Order pickup</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn install-btn" id="install-btn" type="button" hidden>
+          <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 2.5v9m0 0 3.5-3.5M10 11.5 6.5 8M4 13.5v2A1.5 1.5 0 0 0 5.5 17h9a1.5 1.5 0 0 0 1.5-1.5v-2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="icon-btn-label">Install</span>
+        </button>
+        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+          <svg class="icon-sun" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.8v2.1M10 16.1v2.1M1.8 10h2.1M16.1 10h2.1M4.2 4.2l1.5 1.5M14.3 14.3l1.5 1.5M15.8 4.2l-1.5 1.5M5.7 14.3l-1.5 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <svg class="icon-moon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M16.5 12.4A7.2 7.2 0 0 1 7.6 3.5a7.2 7.2 0 1 0 8.9 8.9Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Coffee · Kitchen · Bakes</p>
+          <h1 id="hero-title">Good food,<br><em>slow mornings.</em></h1>
+          <p class="lede">A neighborhood cafe in Portland serving single-origin coffee, seasonal plates, and pastries baked before sunrise.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#menu">View the menu</a>
+            <a class="btn btn-ghost" href="tel:+15550102030">Call to order <span class="btn-arrow" aria-hidden="true">→</span></a>
+          </div>
+          <p class="hero-meta">
+            <span class="status-chip" data-open-status data-state="closed">Checking hours…</span>
+            <span class="hero-meta-sep" aria-hidden="true">·</span>
+            <span>128 Alder Street, Portland</span>
+          </p>
+        </div>
+
+        <div class="hero-art">
+          <svg class="seal" viewBox="0 0 320 320" aria-hidden="true" focusable="false">
+            <defs>
+              <path id="seal-ring" d="M160,160 m-123,0 a123,123 0 1,1 246,0 a123,123 0 1,1 -246,0"/>
+            </defs>
+            <circle class="seal-disc" cx="160" cy="160" r="152"/>
+            <circle class="seal-dashed" cx="160" cy="160" r="139"/>
+            <text class="seal-text">
+              <textPath href="#seal-ring" startOffset="0">JUNIPER &amp; RYE · PORTLAND, OREGON · SLOW COFFEE · DAILY BAKES · </textPath>
+            </text>
+            <text class="seal-mono" x="160" y="172" text-anchor="middle">J&amp;R</text>
+            <text class="seal-sub" x="160" y="200" text-anchor="middle">EST. 2019</text>
+            <path class="seal-sprig" d="M160 236v-14m0 5c-5 0-8-2.6-8-6.6 4.6 0 8 2.5 8 6.6Zm0-6c0-3.2 2.4-5.5 5.7-5.5 0 3.2-2.4 5.5-5.7 5.5Z" fill="none"/>
+          </svg>
+          <div class="hero-note" aria-hidden="true">
+            <span>Today's bake</span>
+            <strong>Cardamom knot</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section menu-section" id="menu" aria-labelledby="menu-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow">01 · Eat &amp; drink</p>
+          <h2 id="menu-title">The menu</h2>
+          <p class="section-sub">Coffee poured all day. Kitchen until 2:30. Bakes until we run out.</p>
+        </header>
+
+        <div class="menu-toolbar">
+          <div class="chips" role="group" aria-label="Filter the menu">
+            <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="chip" type="button" data-filter="coffee" aria-pressed="false">Coffee</button>
+            <button class="chip" type="button" data-filter="kitchen" aria-pressed="false">Kitchen</button>
+            <button class="chip" type="button" data-filter="bakes" aria-pressed="false">Bakes</button>
+          </div>
+          <p class="menu-count" id="menu-count" aria-live="polite">17 items</p>
+        </div>
+
+        <div class="menu-columns">
+          <section class="menu-group" data-group="coffee" aria-labelledby="menu-coffee">
+            <h3 id="menu-coffee"><span class="menu-num" aria-hidden="true">A</span> Coffee &amp; Espresso</h3>
+            <ul class="menu-list">
+              <li class="menu-item" data-cat="coffee">
+                <div class="menu-item-head"><span class="menu-name">Espresso</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price">$3.00</span></div>
+                <p class="menu-desc">Double shot of our house blend.</p>
+              </li>
+              <li class="menu-item" data-cat="coffee">
+                <div class="menu-item-head"><span class="menu-name">Flat white</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price">$4.50</span></div>
+                <p class="menu-desc">Two ristretto shots, silky steamed milk.</p>
+              </li>
+              <li class="menu-item" data-cat="coffee">
+                <div class="menu-item-head"><span class="menu-name">Honey oat latte</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price">$5.25</span></div>
+                <p class="menu-desc">Local honey, toasted oat milk. <span class="tag" title="Vegetarian">V</span></p>
+              </li>
+              <li class="menu-item" data-cat="coffee">
+                <div class="menu-item-head"><span class="menu-name">Cold brew</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price">$4.75</span></div>
+                <p class="menu-desc">Eighteen-hour steep, served over ice.</p>
+              </li>
+              <li class="menu-item" data-cat="coffee">
+                <div class="menu-item-head"><span class="menu-name">Pour-over</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price">$5.00</span></div>
+                <p class="menu-desc">Ask what is on the bar this week.</p>
+              </li>
+            </ul>
+          </section>
+
+          <section class="menu-group" data-group="breakfast" aria-labelledby="menu-breakfast">
+            <h3 id="menu-breakfast"><span class="menu-num" aria-hidden="true">B</span> Breakfast <span class="menu-h3-note">until 2:30</span></h3>
+            <ul class="menu-list">
+              <li class="menu-item" data-cat="kitchen">
+                <div class="menu-item-head"><span class="menu-name">Buttermilk biscuits</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price">$6.50</span></div>
+                <p class="menu-desc">Salted honey butter and seasonal jam. <span class="tag" title="Vegetarian">V</span></p>
+              </li>
+              <li class="menu-item" data-cat="kitchen">
+                <div class="menu-item-head"><span class="menu-name">Soft scramble</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price">$12.00</span></div>
+                <p class="menu-desc">Chives, sharp cheddar, toasted sourdough. <span class="tag" title="Vegetarian">V</span></p>
+              </li>
+              <li class="menu-item" data-cat="kitchen">
+                <div class="menu-item-head"><span class="menu-name">Smoked salmon toast</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price">$14.00</span></div>
+                <p class="menu-desc">Rye, dill cream, pickled onion.</p>
+              </li>
+              <li class="menu-item" data-cat="kitchen">
+                <div class="menu-item-head"><span class="menu-name">Yogurt &amp; pear</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price">$9.50</span></div>
+                <p class="menu-desc">House granola, poached pear, maple. <span class="tag" title="Vegetarian">V</span> <span class="tag" title="Contains nuts">N</span></p>
+              </li>
+            </ul>
+          </section>
+
+          <section class="menu-group" data-group="plates" aria-labelledby="menu-plates">
+            <h3 id="menu-plates"><span class="menu-num" aria-hidden="true">C</span> Sandwiches &amp; Bowls</h3>
+            <ul class="menu-list">
+              <li class="menu-item" data-cat="kitchen">
+                <div class="menu-item-head"><span class="menu-name">The rye club</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price">$13.50</span></div>
+                <p class="menu-desc">Roast chicken, bacon, tomato, aioli.</p>
+              </li>
+              <li class="menu-item" data-cat="kitchen">
+                <div class="menu-item-head"><span class="menu-name">Roasted squash bowl</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price">$15.00</span></div>
+                <p class="menu-desc">Farro, kale, tahini, crispy chickpeas. <span class="tag" title="Vegan">VG</span></p>
+              </li>
+              <li class="menu-item" data-cat="kitchen">
+                <div class="menu-item-head"><span class="menu-name">Market salad</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price">$12.50</span></div>
+                <p class="menu-desc">Whatever is good, lemon vinaigrette. <span class="tag" title="Vegan">VG</span> <span class="tag" title="Gluten-free">GF</span></p>
+              </li>
+              <li class="menu-item" data-cat="kitchen">
+                <div class="menu-item-head"><span class="menu-name">Soup of the day</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price">$8.00</span></div>
+                <p class="menu-desc">Ask the counter. Always made here.</p>
+              </li>
+            </ul>
+          </section>
+
+          <section class="menu-group" data-group="bakes" aria-labelledby="menu-bakes">
+            <h3 id="menu-bakes"><span class="menu-num" aria-hidden="true">D</span> Sweets &amp; Bakes</h3>
+            <ul class="menu-list">
+              <li class="menu-item" data-cat="bakes">
+                <div class="menu-item-head"><span class="menu-name">Brown butter cookie</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price">$3.50</span></div>
+                <p class="menu-desc">Sea salt, dark chocolate. <span class="tag" title="Vegetarian">V</span></p>
+              </li>
+              <li class="menu-item" data-cat="bakes">
+                <div class="menu-item-head"><span class="menu-name">Olive oil cake</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price">$5.00</span></div>
+                <p class="menu-desc">Citrus glaze, crème fraîche. <span class="tag" title="Vegetarian">V</span></p>
+              </li>
+              <li class="menu-item" data-cat="bakes">
+                <div class="menu-item-head"><span class="menu-name">Cinnamon knot</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price">$4.25</span></div>
+                <p class="menu-desc">Cardamom sugar, baked at six. <span class="tag" title="Vegetarian">V</span></p>
+              </li>
+              <li class="menu-item" data-cat="bakes">
+                <div class="menu-item-head"><span class="menu-name">Chocolate pot</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price">$6.00</span></div>
+                <p class="menu-desc">Dark chocolate, softly whipped cream. <span class="tag" title="Vegetarian">V</span> <span class="tag" title="Gluten-free">GF</span></p>
+              </li>
+            </ul>
+          </section>
+        </div>
+
+        <p class="menu-legend"><span class="tag">V</span> vegetarian <span class="legend-sep">·</span> <span class="tag">VG</span> vegan <span class="legend-sep">·</span> <span class="tag">GF</span> gluten-free <span class="legend-sep">·</span> <span class="tag">N</span> nuts <span class="legend-sep">·</span> Prices include tax</p>
+      </div>
+    </section>
+
+    <section class="section hours-section" id="hours" aria-labelledby="hours-title">
+      <div class="wrap split">
+        <div class="split-copy">
+          <p class="eyebrow">02 · When we're in</p>
+          <h2 id="hours-title">Opening hours</h2>
+          <p class="section-sub">Kitchen closes thirty minutes before the shop. Holiday hours go on the door and our socials.</p>
+          <p class="status-line"><span class="status-chip" data-open-status data-state="closed">Checking hours…</span></p>
+        </div>
+
+        <div class="hours-card">
+          <dl class="hours-table">
+            <div class="hours-row" data-day="1" data-open="07:30" data-close="16:00"><dt>Monday</dt><dd>7:30 – 16:00</dd></div>
+            <div class="hours-row" data-day="2" data-open="07:30" data-close="16:00"><dt>Tuesday</dt><dd>7:30 – 16:00</dd></div>
+            <div class="hours-row" data-day="3" data-open="07:30" data-close="16:00"><dt>Wednesday</dt><dd>7:30 – 16:00</dd></div>
+            <div class="hours-row" data-day="4" data-open="07:30" data-close="16:00"><dt>Thursday</dt><dd>7:30 – 16:00</dd></div>
+            <div class="hours-row" data-day="5" data-open="07:30" data-close="16:00"><dt>Friday</dt><dd>7:30 – 16:00</dd></div>
+            <div class="hours-row" data-day="6" data-open="08:00" data-close="17:00"><dt>Saturday</dt><dd>8:00 – 17:00</dd></div>
+            <div class="hours-row" data-day="0" data-open="08:00" data-close="15:00"><dt>Sunday</dt><dd>8:00 – 15:00</dd></div>
+          </dl>
+          <p class="hours-note">Last coffee fifteen minutes before close.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section visit-section" id="visit" aria-labelledby="visit-title">
+      <div class="wrap split split-reverse">
+        <div class="split-copy">
+          <p class="eyebrow">03 · Come by</p>
+          <h2 id="visit-title">Find us</h2>
+          <address class="visit-address">
+            128 Alder Street<br>
+            Portland, OR 97204
+          </address>
+          <p class="visit-links">
+            <a href="tel:+15550102030">(555) 010-2030</a><br>
+            <a href="mailto:hello@juniperandrye.example">hello@juniperandrye.example</a>
+          </p>
+          <p class="section-sub">Two blocks from the river. Street parking after 6, bike rack out front, and a step-free entrance on Alder.</p>
+          <a class="btn btn-ghost" href="https://maps.google.com/?q=128+Alder+Street+Portland+OR" target="_blank" rel="noopener noreferrer">Open in maps <span class="btn-arrow" aria-hidden="true">↗</span></a>
+        </div>
+
+        <a class="map-card" href="https://maps.google.com/?q=128+Alder+Street+Portland+OR" target="_blank" rel="noopener noreferrer" aria-label="Open 128 Alder Street, Portland in maps">
+          <span class="map-grid" aria-hidden="true"></span>
+          <span class="map-road map-road-1" aria-hidden="true"></span>
+          <span class="map-road map-road-2" aria-hidden="true"></span>
+          <span class="map-pin" aria-hidden="true">
+            <svg viewBox="0 0 32 40" focusable="false"><path d="M16 38s12-12.2 12-22A12 12 0 0 0 4 16c0 9.8 12 22 12 22Z" fill="currentColor"/><circle cx="16" cy="16" r="4.4" fill="var(--surface)"/></svg>
+          </span>
+          <span class="map-label"><strong>Juniper &amp; Rye</strong><span>128 Alder Street</span></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="order-band" id="order" aria-labelledby="order-title">
+      <div class="wrap order-inner">
+        <div>
+          <p class="eyebrow eyebrow-light">04 · Pickup &amp; phone</p>
+          <h2 id="order-title">Hungry now?</h2>
+          <p>Call ahead and we will have it ready at the counter. Pickup only, no delivery.</p>
+        </div>
+        <div class="order-actions">
+          <a class="btn btn-light" href="tel:+15550102030">Call (555) 010-2030</a>
+          <a class="btn btn-outline-light" href="#menu">Browse the menu</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <circle cx="20" cy="20" r="18.4" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M20 31V15" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M20 23.5c-5.1 0-8.2-3-8.2-7.3 4.9 0 8.2 2.7 8.2 7.3Z" fill="currentColor"/>
+          <path d="M20 18.2c0-3.6 2.5-6.2 6.1-6.2 0 3.7-2.5 6.2-6.1 6.2Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          <circle cx="20" cy="11.2" r="1.35" fill="currentColor"/>
+        </svg>
+        <p><strong>Juniper &amp; Rye</strong><br>Neighborhood kitchen &amp; coffee.</p>
+      </div>
+      <div class="footer-info">
+        <p>128 Alder Street, Portland, OR 97204</p>
+        <p>Mon–Fri 7:30–16:00 · Sat 8:00–17:00 · Sun 8:00–15:00</p>
+      </div>
+      <p class="footer-fine">© <span data-year>2026</span> Juniper &amp; Rye. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

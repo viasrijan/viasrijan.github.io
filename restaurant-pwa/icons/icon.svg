@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Juniper and Rye">
+  <rect width="512" height="512" fill="#1e1915"/>
+  <circle cx="256" cy="256" r="196" fill="none" stroke="#3a3129" stroke-width="2"/>
+  <circle cx="256" cy="256" r="148" fill="#f7f2e9"/>
+  <circle cx="256" cy="256" r="132" fill="none" stroke="#a8481f" stroke-width="3" stroke-dasharray="2 8"/>
+  <path d="M256 334V198" fill="none" stroke="#1e1915" stroke-width="13" stroke-linecap="round"/>
+  <path d="M256 276c-46 0-73-27-73-64 44 0 73 25 73 64Z" fill="#1e1915"/>
+  <path d="M256 240c0-33 25-56 60-56 0 33-25 56-60 56Z" fill="#1e1915"/>
+  <circle cx="256" cy="188" r="15" fill="#a8481f"/>
+  <circle cx="230" cy="206" r="8" fill="#a8481f"/>
+</svg>

@@ -1,0 +1,63 @@
+{
+  "name": "Juniper & Rye",
+  "short_name": "Juniper",
+  "description": "Neighborhood kitchen and coffee in Portland. Menu, opening hours, and pickup orders.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#F7F2E9",
+  "theme_color": "#F7F2E9",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["food", "shopping", "lifestyle"],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "View the menu",
+      "short_name": "Menu",
+      "description": "Coffee, kitchen plates and bakes",
+      "url": "./#menu"
+    },
+    {
+      "name": "Opening hours",
+      "short_name": "Hours",
+      "description": "When we are open this week",
+      "url": "./#hours"
+    },
+    {
+      "name": "Find us",
+      "short_name": "Visit",
+      "description": "Address, phone and map",
+      "url": "./#visit"
+    }
+  ]
+}
