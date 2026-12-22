@@ -1,10 +1,10 @@
 {
-  "name": "Ops - Srijan",
-  "short_name": "Ops",
+  "name": "Freelancing - Srijan",
+  "short_name": "Freelancing",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f6f3ee",
-  "theme_color": "#f6f3ee",
+  "background_color": "#0e1014",
+  "theme_color": "#0e1014",
   "icons": [
     {
       "src": "icon-192.png",
