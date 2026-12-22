@@ -1,71 +1,283 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ops · Srijan</title>
-<meta name="theme-color" content="#101014">
+<meta name="theme-color" content="#f6f3ee">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{--bg:#101014;--card:#191920;--tx:#ececf1;--mut:#9a9aa6;--acc:#ff8a5c;--ok:#5ce0a8;--warn:#ffcf66}
-*{box-sizing:border-box} body{margin:0;font:16px/1.5 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx)}
-header{padding:22px 18px 10px} h1{margin:0;font-size:22px;letter-spacing:.3px}
-.sub{color:var(--mut);font-size:13px;margin-top:4px}
-.money{margin:14px 18px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid #26262f}
-.money b{color:var(--warn)}
-main{padding:0 18px 40px;max-width:820px;margin:0 auto}
-section{margin-top:22px} h2{font-size:15px;text-transform:uppercase;letter-spacing:.8px;color:var(--mut);margin:0 0 8px}
-ul{list-style:none;margin:0;padding:0} li{background:var(--card);border:1px solid #26262f;border-radius:14px;padding:12px 14px;margin-bottom:8px}
-.d{color:var(--mut);font-size:12px} .n{color:var(--mut);font-size:13px}
-pre{white-space:pre-wrap;background:var(--card);border:1px solid #26262f;border-radius:14px;padding:12px 14px;font-size:13px;color:#d8d8e0}
-.badge{display:inline-block;background:#2a1a12;color:var(--acc);border-radius:999px;padding:2px 9px;font-size:12px;margin-left:6px}
-footer{color:var(--mut);font-size:12px;text-align:center;padding:10px 0 30px}
+:root{
+  --paper:#f6f3ee; --card:#fffdf9; --ink:#1f1d1a; --mut:#7d776d; --line:#e6e0d6;
+  --accent:#c2572f; --accent-soft:#f6e3d9; --ok:#2f7d5b; --ok-soft:#e0efe7;
+  --shadow:0 1px 2px rgba(31,29,26,.04), 0 12px 32px -16px rgba(31,29,26,.18);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#141311; --card:#1c1a17; --ink:#f1ede5; --mut:#9b948a; --line:#2b2823;
+    --accent:#e87a4e; --accent-soft:#33201a; --ok:#6cc79b; --ok-soft:#1a2b24;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 16px 40px -20px rgba(0,0,0,.8);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);letter-spacing:.01em}
+a{color:var(--accent)}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px 64px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:28px 0 22px;border-bottom:1px solid var(--line);margin-bottom:38px}
+.brand{display:flex;align-items:center;gap:14px}
+.mark{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--ink);color:var(--paper);font:600 20px/1 var(--serif)}
+.brand h1{margin:0;font:500 26px/1.05 var(--serif);letter-spacing:-.01em}
+.brand p{margin:3px 0 0;color:var(--mut);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+.meta{text-align:right;color:var(--mut);font-size:12.5px}
+.live{display:inline-flex;align-items:center;gap:6px;color:var(--ok);font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:11px}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px var(--ok-soft);animation:pulse 2.4s infinite}
+@keyframes pulse{50%{opacity:.4}}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-bottom:44px}
+@media(max-width:640px){.hero{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 24px;box-shadow:var(--shadow)}
+.label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.money strong{display:block;font:500 52px/1 var(--serif);margin:10px 0 2px;letter-spacing:-.02em}
+.money .goal{color:var(--mut);font-size:13.5px}
+.bar{height:8px;border-radius:99px;background:var(--line);margin-top:16px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),#e8a07f);min-width:0%;}
+.stats{display:grid;grid-template-rows:repeat(3,1fr);gap:10px;padding:10px}
+.stat{display:flex;align-items:baseline;justify-content:space-between;padding:8px 14px;border-radius:14px}
+.stat b{font:500 26px/1 var(--serif)}
+.stat span{color:var(--mut);font-size:12.5px;letter-spacing:.04em;text-transform:uppercase}
+section{margin-bottom:42px}
+h2{font:500 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 14px;display:flex;align-items:center;gap:10px}
+h2 .count{background:var(--accent-soft);color:var(--accent);border-radius:99px;padding:3px 9px;font-size:11px;letter-spacing:.02em}
+ul{list-style:none;margin:0;padding:0}
+.err{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:10px;box-shadow:var(--shadow)}
+.err-top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.err p{margin:0;color:var(--ink);font-size:14.5px}
+.pill{display:inline-block;border-radius:99px;padding:3px 10px;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.pill.area{background:var(--accent-soft);color:var(--accent)}
+.pill.ch{background:var(--line);color:var(--mut);text-transform:none;letter-spacing:0}
+time{color:var(--mut);font-size:12px;margin-left:auto}
+.sends{position:relative;padding-left:4px}
+.send{display:flex;gap:14px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.send:last-child{border-bottom:0}
+.send p{margin:2px 0 0;color:var(--mut);font-size:13.5px}
+.send-top{display:flex;align-items:center;gap:10px}
+.send-top b{font-weight:600;font-size:14.5px}
+.dot{flex:0 0 auto;width:9px;height:9px;border-radius:50%;margin-top:8px;background:var(--mut)}
+.dot.x{background:#111} .dot.discord{background:#5865f2} .dot.reddit{background:#ff4500} .dot.ok{background:var(--ok)}
+@media (prefers-color-scheme: dark){.dot.x{background:#eee}}
+.status{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 24px;box-shadow:var(--shadow);font-size:14.5px}
+.status h3{font:500 17px/1.3 var(--serif);margin:18px 0 8px}
+.status h3:first-child{margin-top:0}
+.status ul{padding-left:2px}
+.status li{padding:3px 0 3px 16px;position:relative;color:var(--ink)}
+.status li:before{content:"";position:absolute;left:0;top:12px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.status code{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:1px 5px;font-size:12.5px}
+.empty{color:var(--mut);display:flex;align-items:center;gap:10px;padding:8px 2px}
+footer{color:var(--mut);font-size:12px;text-align:center;padding-top:8px}
 </style></head>
 <body>
-<header><h1>Ops <span class="badge">8 open</span></h1><div class="sub">Updated 2026-12-22 15:19 UTC</div></header>
-<div class="money">Money: $0 received (no payment confirmed)</div>
-<main>
-<section><h2>Errors &amp; mistakes (until reviewed)</h2><ul><li><b>X</b> <span class="d">2026-12-21</span><br>A runner and the assistant both answered pill_organizers_ke in the same thread within minutes (two messages sent). -&gt; Redundant sends to the client. -&gt; Added a no-double-send rule to the runner; one agent owns a channel at a time.</li>
-<li><b>X</b> <span class="d">2026-12-21</span><br>Tried to delete the duplicate DMs after the fact. -&gt; X chat has no delete-for-everyone, so they can&#x27;t be unsent. -&gt; Only prevention works; sent a single summarizing message instead.</li>
-<li><b>Reddit</b> <span class="d">2026-12-21</span><br>Compose form gave no feedback for u/Informal-Stand950; retries created 3 identical chat rooms with the same message. -&gt; Cannot be unsent; lead looks spammy. -&gt; Do not contact that lead again; never retry a silent compose more than once.</li>
-<li><b>SRT</b> <span class="d">2026-12-21</span><br>Background test of srt_align.py failed: faster-whisper vs PyAV version mismatch (metadata_errors kwarg). -&gt; Test run failed, no client impact. -&gt; Patched av.open in the script; test then passed.</li>
-<li><b>Discord</b> <span class="d">2026-12-21</span><br>Discord reply to shadi refused (&quot;send a friend request first&quot;) after the friendship was removed. -&gt; Closing reply undeliverable. -&gt; Needs owner decision if we want to re-add him.</li>
-<li><b>Tabs</b> <span class="d">2026-12-21</span><br>X tab was closed mid-typing (twice), so some typed text was lost or sent unverified. -&gt; Messages had to be re-checked. -&gt; Verify each send after Enter; avoid long typing while other agents use the same tab.</li>
-<li><b>Automation</b> <span class="d">2026-12-22</span><br>Automation dispatch prompts sometimes arrive garbled/corrupted (wrong ad ids like 1io3pnu, truncated instructions, several dispatches concatenated). -&gt; Runners may read the wrong ad ids. -&gt; Runners read GOAL-STATUS.md as the source of truth, not the prompt alone.</li>
-<li><b>Fiverr</b> <span class="d">2026-12-22</span><br>Phishing message in the Fiverr inbox (&quot;order review&quot; -&gt; account-identity.shop). -&gt; Credential theft attempt. -&gt; Ignored; Fiverr dropped from our pipeline per owner.</li></ul></section>
-<section><h2>Status</h2><pre># GOAL STATUS - web/app work ($500 target)
-Updated: 2026-12-22 20:45 IST (2026-12-22 15:15 UTC) - no new client replies; shadi DM now undeliverable (friend request required).
-Money: $0 received (no payment confirmed)
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="mark">S</div>
+      <div><h1>Ops</h1><p>Freelance command center</p></div>
+    </div>
+    <div class="meta"><span class="live"><i></i>Live</span><br>22 Dec 2026, 16:22 UTC</div>
+  </header>
 
-## This run
-- X: NOT CHECKED - no X tab open in Chrome (did not open one).
-- Reddit: NOT CHECKED - inbox tab not open (only r/hireaprogrammer listing).
-- Discord (open tab): shadi&#x27;s last msg was a polite close; my one-line reply was REFUSED (&quot;Send a friend request first&quot;). Austin + astroyeezy: last message is ours - no action.
+  <div class="hero">
+    <div class="card money">
+      <span class="label">Money received</span>
+      <strong>$0</strong>
+      <span class="goal">of the $500 goal · 0%</span>
+      <div class="bar"><i></i></div>
+    </div>
+    <div class="card stats">
+      <div class="stat"><b>8</b><span>Open errors</span></div>
+      <div class="stat"><b>12</b><span>Sends today</span></div>
+      <div class="stat"><b>12</b><span>Recent sends</span></div>
+    </div>
+  </div>
 
-## Open leads
-- @pill_organizers_ke (X) $120 PWA: awaiting his payment choice + PayPal email; preview ready.
-- Rok (X): 70/30 rev-share agreed - waiting on written confirmation.
-- sunclastertv (Reddit): waiting for raw footage chunk.
-- shadi (Discord): closed; can&#x27;t message - not friends.
+  <section>
+    <h2>Errors &amp; mistakes <span class="count">8 open</span></h2>
+    <ul>
+      <li class="err">
+        <div class="err-top"><span class="pill area">X</span><time>2026-12-21</time></div>
+        <p>A runner and the assistant both answered pill_organizers_ke in the same thread within minutes (two messages sent). -&gt; Redundant sends to the client. -&gt; Added a no-double-send rule to the runner; one agent owns a channel at a time.</p>
+      </li>
 
-## Needs the user
-- Fiverr l_lawrence_271: reply, ignore, or spam?
-- Discord: lander james friend/message request pending - accept/decline? Friend request to shadi if you want that thread back?
-- X + Reddit inboxes: open the tabs when you can so a run can check them.
-</pre></section>
-<section><h2>Recent sends</h2><ul><li><span class="d">2026-12-22T15:13</span> <b>discord</b> client_reply shadi<br><span class="n">His last message was a polite close (&#x27;your approach is not what i need. thanks anyway&#x27;). Sent a one-line closing note; Discord refused delivery: &#x27;Send a friend </span></li>
-<li><span class="d">2026-12-22T15:09</span> <b>reddit</b> outreach_dm u/ajay18vox<br><span class="n">Nexora Studios agency recruiting freelance short/long-form editors (budget TBD). Sent pitch with rates and portfolio, asked what the application needs. 1yqwpha </span></li>
-<li><span class="d">2026-12-22T15:09</span> <b>reddit</b> outreach_dm u/Informal-Stand950<br><span class="n">Pre-wedding film re-edit (60-70GB, 2-4 min film + reel, Jan 15). Sent pitch with long-form $150+ / reel $30 rates and portfolio. ANOMALY: compose form gave no s</span></li>
-<li><span class="d">2026-12-22T15:09</span> <b>reddit</b> outreach_dm u/SufficientJunket9943<br><span class="n">Recruiter for Clerion (Canvas planner) hiring vertical comedy skit editors, $50-100/video + $75 paid test. DM-only application; sent pitch with rates, portfolio</span></li>
-<li><span class="d">2026-12-22T15:00</span> <b>discord</b> outreach_dm @lander james (landerbig)<br><span class="n">He added us from Money Network / Creative Hub and asked to be friends. Opened with a friendly &#x27;what&#x27;s up / what do you do&#x27; to gauge whether he&#x27;s a lead. No link</span></li>
-<li><span class="d">2026-12-22T14:38</span> <b>x</b> client_reply @pill_organizers_ke (MediGuideKenya)<br><span class="n">Client said &#x27;Okay that sounds reasonable&#x27;. Replied confirming 24h handover and asking which payment option ($60+$60 or $120 after approval), his PayPal email, a</span></li>
-<li><span class="d">2026-12-22T13:03</span> <b>x</b> client_reply @pill_organizers_ke (MediGuideKenya)<br><span class="n">Client asked: how soon can you get this done and is payment after or [before]. Replied: preview is ready now (viasrijan.github.io/mediguidekenya-preview), same-</span></li>
-<li><span class="d">2026-12-22T01:48</span> <b>discord</b> client_reply @shadi (cns000)<br><span class="n">She said my no-hearing approach won&#x27;t work; replied that I split from the cue timings (end first line at part 1, new line at part 2) and asked for issues.srt or</span></li>
-<li><span class="d">2026-12-22T01:12</span> <b>discord</b> client_reply @shadi (cns000)<br><span class="n">Ack: she is eating and will check the fixed file later; asked her to flag off lines or send issues.srt so I fix the rest. No money sent.</span></li>
-<li><span class="d">2026-12-21T20:24</span> <b>discord</b> client_reply @shadi (cns000)<br><span class="n">She closed the job (&#x27;your approach is not what I need. thanks anyway&#x27;). Tried one short graceful closing reply, but Discord refused delivery (&#x27;Send a friend req</span></li></ul></section>
-</main>
-<footer>Auto-generated from the freelance logs.</footer>
+      <li class="err">
+        <div class="err-top"><span class="pill area">X</span><time>2026-12-21</time></div>
+        <p>Tried to delete the duplicate DMs after the fact. -&gt; X chat has no delete-for-everyone, so they can&#x27;t be unsent. -&gt; Only prevention works; sent a single summarizing message instead.</p>
+      </li>
+
+      <li class="err">
+        <div class="err-top"><span class="pill area">Reddit</span><time>2026-12-21</time></div>
+        <p>Compose form gave no feedback for u/Informal-Stand950; retries created 3 identical chat rooms with the same message. -&gt; Cannot be unsent; lead looks spammy. -&gt; Do not contact that lead again; never retry a silent compose more than once.</p>
+      </li>
+
+      <li class="err">
+        <div class="err-top"><span class="pill area">SRT</span><time>2026-12-21</time></div>
+        <p>Background test of srt_align.py failed: faster-whisper vs PyAV version mismatch (metadata_errors kwarg). -&gt; Test run failed, no client impact. -&gt; Patched av.open in the script; test then passed.</p>
+      </li>
+
+      <li class="err">
+        <div class="err-top"><span class="pill area">Discord</span><time>2026-12-21</time></div>
+        <p>Discord reply to shadi refused (&quot;send a friend request first&quot;) after the friendship was removed. -&gt; Closing reply undeliverable. -&gt; Needs owner decision if we want to re-add him.</p>
+      </li>
+
+      <li class="err">
+        <div class="err-top"><span class="pill area">Tabs</span><time>2026-12-21</time></div>
+        <p>X tab was closed mid-typing (twice), so some typed text was lost or sent unverified. -&gt; Messages had to be re-checked. -&gt; Verify each send after Enter; avoid long typing while other agents use the same tab.</p>
+      </li>
+
+      <li class="err">
+        <div class="err-top"><span class="pill area">Automation</span><time>2026-12-22</time></div>
+        <p>Automation dispatch prompts sometimes arrive garbled/corrupted (wrong ad ids like 1io3pnu, truncated instructions, several dispatches concatenated). -&gt; Runners may read the wrong ad ids. -&gt; Runners read GOAL-STATUS.md as the source of truth, not the prompt alone.</p>
+      </li>
+
+      <li class="err">
+        <div class="err-top"><span class="pill area">Fiverr</span><time>2026-12-22</time></div>
+        <p>Phishing message in the Fiverr inbox (&quot;order review&quot; -&gt; account-identity.shop). -&gt; Credential theft attempt. -&gt; Ignored; Fiverr dropped from our pipeline per owner.</p>
+      </li></ul>
+  </section>
+
+  <section>
+    <h2>Status</h2>
+    <div class="status"><h3>GOAL STATUS - web/app work ($500 target)</h3>
+<p>Updated: 2026-12-22 21:25 IST (15:55 UTC) - 1 new pitch sent (Discord); X/Reddit not checkable (no tabs open).</p>
+<p>Money: $0 received (no payment confirmed)</p>
+<h3>This run</h3>
+<ul>
+<li>Discord &quot;video editors&quot; #paid-jobs: 3 requests today. Pitched @dear (10-15 min game retrospective, $500+). Skipped adawg (Google Form only, says &quot;no DMs&quot;) and MrPizza (thumbnails).</li>
+<li>Discord DM inbox: no client replies needing answers (shadi closed; last msgs elsewhere ours or dead ends).</li>
+<li>X: NOT CHECKED - no X tab; Reddit: NOT CHECKED - no Reddit tab; Fiverr: skipped per instructions.</li>
+</ul>
+<h3>Open leads</h3>
+<ul>
+<li>@dear (Discord): long-form retrospective - pitch sent 21:22 IST, awaiting reply.</li>
+<li>adawg / Anthony Sistilli (Discord): 25-40 min doc editor C$1100-2500 - apply ONLY via <a href="https://forms.gle/uFhxhECZeYZ8FvwC7" target="_blank" rel="noopener">https://forms.gle/uFhxhECZeYZ8FvwC7</a></li>
+<li>@pill_organizers_ke (X) $120 PWA: awaiting payment choice + PayPal email.</li>
+<li>Rok (X): 70/30 rev-share agreed - waiting on written confirmation.</li>
+<li>sunclastertv (Reddit): waiting for raw footage chunk.</li>
+</ul>
+<h3>Needs the user</h3>
+<ul>
+<li>Submit adawg&#x27;s form yourself if interested (his rule: no DMs).</li>
+<li>Fiverr l_lawrence_271: reply, ignore, or spam?</li>
+<li>Discord: lander james friend request pending - accept/decline?</li>
+<li>Open X + Reddit tabs if you want them checked next sweep.</li>
+</ul></div>
+  </section>
+
+  <section>
+    <h2>Recent sends</h2>
+    <ul class="sends">
+      <li class="send">
+        <span class="dot x"></span>
+        <div>
+          <div class="send-top"><b>@pill_organizers_ke</b><span class="pill ch">x</span><time>2026-12-22 17:00</time></div>
+          <p>Confirmed the 50/50 split: $60 to paypal.me/iSrijan now for the finished build, $60 on handover for clean files + domain. Asked for the domain name.</p>
+        </div>
+      </li>
+
+      <li class="send">
+        <span class="dot x"></span>
+        <div>
+          <div class="send-top"><b>@pill_organizers_ke</b><span class="pill ch">x</span><time>2026-12-22 16:45</time></div>
+          <p>Consolidated recap replacing 3 earlier messages (owner deletes them): deliverables, $120, upfront vs 50/50 split explained, paypal.me/iSrijan, asked for option + domain.</p>
+        </div>
+      </li>
+
+      <li class="send">
+        <span class="dot x"></span>
+        <div>
+          <div class="send-top"><b>@pill_organizers_ke</b><span class="pill ch">x</span><time>2026-12-22 16:12</time></div>
+          <p>Sent the direct payment path: paypal.me/iSrijan ($120) and asked for the domain name so setup can start once payment clears.</p>
+        </div>
+      </li>
+
+      <li class="send">
+        <span class="dot x"></span>
+        <div>
+          <div class="send-top"><b>@pill_organizers_ke</b><span class="pill ch">x</span><time>2026-12-22 16:02</time></div>
+          <p>Decisive follow-up after his &#x27;sounds reasonable&#x27;: $120 flat for PWA handover + domain setup, same-day delivery; asked for his PayPal email and domain so we can invoice. N</p>
+        </div>
+      </li>
+
+      <li class="send">
+        <span class="dot discord"></span>
+        <div>
+          <div class="send-top"><b>@dear (bothered)</b><span class="pill ch">discord</span><time>2026-12-22 15:52</time></div>
+          <p>video editors #paid-jobs post 22 Dec 20:26 IST: long-form game retrospective 10-15 min, USD 500+, PayPal/cashapp, partial upfront. Tailored pitch: long-form $150+, scoped</p>
+        </div>
+      </li>
+
+      <li class="send">
+        <span class="dot discord"></span>
+        <div>
+          <div class="send-top"><b>shadi</b><span class="pill ch">discord</span><time>2026-12-22 15:13</time></div>
+          <p>His last message was a polite close (&#x27;your approach is not what i need. thanks anyway&#x27;). Sent a one-line closing note; Discord refused delivery: &#x27;Send a friend request fi</p>
+        </div>
+      </li>
+
+      <li class="send">
+        <span class="dot reddit"></span>
+        <div>
+          <div class="send-top"><b>u/ajay18vox</b><span class="pill ch">reddit</span><time>2026-12-22 15:09</time></div>
+          <p>Nexora Studios agency recruiting freelance short/long-form editors (budget TBD). Sent pitch with rates and portfolio, asked what the application needs. 1yqwpha r/HireAnEd</p>
+        </div>
+      </li>
+
+      <li class="send">
+        <span class="dot reddit"></span>
+        <div>
+          <div class="send-top"><b>u/Informal-Stand950</b><span class="pill ch">reddit</span><time>2026-12-22 15:09</time></div>
+          <p>Pre-wedding film re-edit (60-70GB, 2-4 min film + reel, Jan 15). Sent pitch with long-form $150+ / reel $30 rates and portfolio. ANOMALY: compose form gave no success fee</p>
+        </div>
+      </li>
+
+      <li class="send">
+        <span class="dot reddit"></span>
+        <div>
+          <div class="send-top"><b>u/SufficientJunket9943</b><span class="pill ch">reddit</span><time>2026-12-22 15:09</time></div>
+          <p>Recruiter for Clerion (Canvas planner) hiring vertical comedy skit editors, $50-100/video + $75 paid test. DM-only application; sent pitch with rates, portfolio, &#x27;syllabu</p>
+        </div>
+      </li>
+
+      <li class="send">
+        <span class="dot discord"></span>
+        <div>
+          <div class="send-top"><b>@lander james (landerbig)</b><span class="pill ch">discord</span><time>2026-12-22 15:00</time></div>
+          <p>He added us from Money Network / Creative Hub and asked to be friends. Opened with a friendly &#x27;what&#x27;s up / what do you do&#x27; to gauge whether he&#x27;s a lead. No links, no mone</p>
+        </div>
+      </li>
+
+      <li class="send">
+        <span class="dot x"></span>
+        <div>
+          <div class="send-top"><b>@pill_organizers_ke (MediGuideKenya)</b><span class="pill ch">x</span><time>2026-12-22 14:38</time></div>
+          <p>Client said &#x27;Okay that sounds reasonable&#x27;. Replied confirming 24h handover and asking which payment option ($60+$60 or $120 after approval), his PayPal email, and domain </p>
+        </div>
+      </li>
+
+      <li class="send">
+        <span class="dot x"></span>
+        <div>
+          <div class="send-top"><b>@pill_organizers_ke (MediGuideKenya)</b><span class="pill ch">x</span><time>2026-12-22 13:03</time></div>
+          <p>Client asked: how soon can you get this done and is payment after or [before]. Replied: preview is ready now (viasrijan.github.io/mediguidekenya-preview), same-day finish</p>
+        </div>
+      </li></ul>
+  </section>
+
+  <footer>Generated from the freelance logs · ops page v2</footer>
+</div>
 <script>
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
-window.__OPS__ = {"updated": "2026-12-22 15:19 UTC", "errors": [{"date": "2026-12-21", "area": "X", "text": "A runner and the assistant both answered pill_organizers_ke in the same thread within minutes (two messages sent). -> Redundant sends to the client. -> Added a no-double-send rule to the runner; one agent owns a channel at a time."}, {"date": "2026-12-21", "area": "X", "text": "Tried to delete the duplicate DMs after the fact. -> X chat has no delete-for-everyone, so they can't be unsent. -> Only prevention works; sent a single summarizing message instead."}, {"date": "2026-12-21", "area": "Reddit", "text": "Compose form gave no feedback for u/Informal-Stand950; retries created 3 identical chat rooms with the same message. -> Cannot be unsent; lead looks spammy. -> Do not contact that lead again; never retry a silent compose more than once."}, {"date": "2026-12-21", "area": "SRT", "text": "Background test of srt_align.py failed: faster-whisper vs PyAV version mismatch (metadata_errors kwarg). -> Test run failed, no client impact. -> Patched av.open in the script; test then passed."}, {"date": "2026-12-21", "area": "Discord", "text": "Discord reply to shadi refused (\"send a friend request first\") after the friendship was removed. -> Closing reply undeliverable. -> Needs owner decision if we want to re-add him."}, {"date": "2026-12-21", "area": "Tabs", "text": "X tab was closed mid-typing (twice), so some typed text was lost or sent unverified. -> Messages had to be re-checked. -> Verify each send after Enter; avoid long typing while other agents use the same tab."}, {"date": "2026-12-22", "area": "Automation", "text": "Automation dispatch prompts sometimes arrive garbled/corrupted (wrong ad ids like 1io3pnu, truncated instructions, several dispatches concatenated). -> Runners may read the wrong ad ids. -> Runners read GOAL-STATUS.md as the source of truth, not the prompt alone."}, {"date": "2026-12-22", "area": "Fiverr", "text": "Phishing message in the Fiverr inbox (\"order review\" -> account-identity.shop). -> Credential theft attempt. -> Ignored; Fiverr dropped from our pipeline per owner."}], "status": "# GOAL STATUS - web/app work ($500 target)\nUpdated: 2026-12-22 20:45 IST (2026-12-22 15:15 UTC) - no new client replies; shadi DM now undeliverable (friend request required).\nMoney: $0 received (no payment confirmed)\n\n## This run\n- X: NOT CHECKED - no X tab open in Chrome (did not open one).\n- Reddit: NOT CHECKED - inbox tab not open (only r/hireaprogrammer listing).\n- Discord (open tab): shadi's last msg was a polite close; my one-line reply was REFUSED (\"Send a friend request first\"). Austin + astroyeezy: last message is ours - no action.\n\n## Open leads\n- @pill_organizers_ke (X) $120 PWA: awaiting his payment choice + PayPal email; preview ready.\n- Rok (X): 70/30 rev-share agreed - waiting on written confirmation.\n- sunclastertv (Reddit): waiting for raw footage chunk.\n- shadi (Discord): closed; can't message - not friends.\n\n## Needs the user\n- Fiverr l_lawrence_271: reply, ignore, or spam?\n- Discord: lander james friend/message request pending - accept/decline? Friend request to shadi if you want that thread back?\n- X + Reddit inboxes: open the tabs when you can so a run can check them.\n", "sends": [{"ts": "2026-12-21T20:24:15Z", "channel": "discord", "action": "client_reply", "who": "@shadi (cns000)", "note": "She closed the job ('your approach is not what I need. thanks anyway'). Tried one short graceful closing reply, but Discord refused delivery ('Send a friend req"}, {"ts": "2026-12-22T01:12+05:30", "channel": "discord", "action": "client_reply", "who": "@shadi (cns000)", "note": "Ack: she is eating and will check the fixed file later; asked her to flag off lines or send issues.srt so I fix the rest. No money sent."}, {"ts": "2026-12-22T01:48+05:30", "channel": "discord", "action": "client_reply", "who": "@shadi (cns000)", "note": "She said my no-hearing approach won't work; replied that I split from the cue timings (end first line at part 1, new line at part 2) and asked for issues.srt or"}, {"ts": "2026-12-22T13:03:00Z", "channel": "x", "action": "client_reply", "who": "@pill_organizers_ke (MediGuideKenya)", "note": "Client asked: how soon can you get this done and is payment after or [before]. Replied: preview is ready now (viasrijan.github.io/mediguidekenya-preview), same-"}, {"ts": "2026-12-22T14:38Z", "channel": "x", "action": "client_reply", "who": "@pill_organizers_ke (MediGuideKenya)", "note": "Client said 'Okay that sounds reasonable'. Replied confirming 24h handover and asking which payment option ($60+$60 or $120 after approval), his PayPal email, a"}, {"ts": "2026-12-22T15:00:00Z", "channel": "discord", "action": "outreach_dm", "who": "@lander james (landerbig)", "note": "He added us from Money Network / Creative Hub and asked to be friends. Opened with a friendly 'what's up / what do you do' to gauge whether he's a lead. No link"}, {"ts": "2026-12-22T15:09Z", "channel": "reddit", "action": "outreach_dm", "who": "u/SufficientJunket9943", "note": "Recruiter for Clerion (Canvas planner) hiring vertical comedy skit editors, $50-100/video + $75 paid test. DM-only application; sent pitch with rates, portfolio"}, {"ts": "2026-12-22T15:09Z", "channel": "reddit", "action": "outreach_dm", "who": "u/Informal-Stand950", "note": "Pre-wedding film re-edit (60-70GB, 2-4 min film + reel, Jan 15). Sent pitch with long-form $150+ / reel $30 rates and portfolio. ANOMALY: compose form gave no s"}, {"ts": "2026-12-22T15:09Z", "channel": "reddit", "action": "outreach_dm", "who": "u/ajay18vox", "note": "Nexora Studios agency recruiting freelance short/long-form editors (budget TBD). Sent pitch with rates and portfolio, asked what the application needs. 1yqwpha "}, {"ts": "2026-12-22T15:13:00Z", "channel": "discord", "action": "client_reply", "who": "shadi", "note": "His last message was a polite close ('your approach is not what i need. thanks anyway'). Sent a one-line closing note; Discord refused delivery: 'Send a friend "}], "money": "Money: $0 received (no payment confirmed)"};
 </script>
 </body></html>
