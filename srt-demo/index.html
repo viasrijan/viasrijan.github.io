@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SRT re-timing - before / after</title>
+<style>
+:root{--bg:#0e1014;--card:#151820;--ink:#e9ebf1;--mut:#8d93a3;--line:#242936;--teal:#2dd4bf}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:40px 20px 60px}
+h1{font-size:24px;margin:0 0 6px;letter-spacing:-.01em}
+p.sub{color:var(--mut);margin:0 0 24px}
+video{width:100%;border-radius:14px;border:1px solid var(--line);background:#000}
+.legend{display:flex;gap:18px;margin:14px 0 0;color:var(--mut);font-size:13px}
+.legend b{color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:22px;font-size:14px;color:#cfd3de}
+ul{margin:6px 0 0;padding-left:18px}
+a{color:var(--teal)}
+</style></head>
+<body><div class="wrap">
+<h1>SRT re-timing - before / after</h1>
+<p class="sub">Same 25 seconds of footage. Top: original subtitle timings. Bottom: re-timed to the real speech.</p>
+<video controls playsinline preload="metadata" src="before-after.mp4"></video>
+<div class="legend"><span><b>Top</b> - original SRT</span><span><b>Bottom</b> - re-timed</span></div>
+<div class="card">
+What changed:
+<ul>
+<li>End times trimmed to the last spoken word (sound-effect tails removed).</li>
+<li>Lines that cut a word were extended to the real speech offset.</li>
+<li>Long lines split at clear pauses; no line overlaps the next.</li>
+<li>Original text kept word-for-word - timing only.</li>
+</ul>
+</div>
+</div></body></html>
